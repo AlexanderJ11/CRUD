@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Gestión de Empleados{% endblock %}</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+    <style>
+        :root {
+            --brand-violet: #7C3AED;
+            --brand-violet-dark: #6D28D9;
+            --brand-teal: #14B8A6;
+            --brand-teal-dark: #0D9488;
+            --brand-coral: #F43F5E;
+            --brand-coral-dark: #E11D48;
+            --brand-amber: #F59E0B;
+            --brand-amber-dark: #D97706;
+            --brand-slate: #64748B;
+            --brand-slate-dark: #475569;
+        }
+        body { background-color: #F8F7FC; }
+
+        /* Navbar */
+        .navbar.brand-navbar {
+            background: linear-gradient(135deg, var(--brand-violet) 0%, var(--brand-teal) 100%);
+            box-shadow: 0 2px 10px rgba(124, 58, 237, .25);
+        }
+        .brand-navbar .navbar-brand { font-weight: 700; letter-spacing: .3px; }
+        .brand-navbar .nav-link { font-weight: 500; }
+        .brand-navbar .nav-link.disabled { color: rgba(255,255,255,.75) !important; font-weight: 700; }
+        .brand-navbar .nav-link:not(.disabled):hover { color: #fff !important; text-decoration: underline; }
+
+        /* Buttons */
+        .btn-primary {
+            background: linear-gradient(135deg, var(--brand-violet) 0%, var(--brand-violet-dark) 100%);
+            border-color: var(--brand-violet-dark);
+        }
+        .btn-primary:hover, .btn-primary:focus {
+            background: linear-gradient(135deg, var(--brand-violet-dark) 0%, var(--brand-violet-dark) 100%);
+            border-color: var(--brand-violet-dark);
+        }
+        .btn-outline-primary { color: var(--brand-violet); border-color: var(--brand-violet); }
+        .btn-outline-primary:hover { background-color: var(--brand-violet); border-color: var(--brand-violet); }
+
+        .btn-success {
+            background: linear-gradient(135deg, var(--brand-teal) 0%, var(--brand-teal-dark) 100%);
+            border-color: var(--brand-teal-dark);
+        }
+        .btn-success:hover, .btn-success:focus {
+            background: linear-gradient(135deg, var(--brand-teal-dark) 0%, var(--brand-teal-dark) 100%);
+            border-color: var(--brand-teal-dark);
+        }
+        .btn-outline-success { color: var(--brand-teal-dark); border-color: var(--brand-teal); }
+        .btn-outline-success:hover { background-color: var(--brand-teal); border-color: var(--brand-teal); }
+
+        .btn-danger {
+            background: linear-gradient(135deg, var(--brand-coral) 0%, var(--brand-coral-dark) 100%);
+            border-color: var(--brand-coral-dark);
+        }
+        .btn-danger:hover, .btn-danger:focus {
+            background: linear-gradient(135deg, var(--brand-coral-dark) 0%, var(--brand-coral-dark) 100%);
+            border-color: var(--brand-coral-dark);
+        }
+        .btn-outline-danger { color: var(--brand-coral-dark); border-color: var(--brand-coral); }
+        .btn-outline-danger:hover { background-color: var(--brand-coral); border-color: var(--brand-coral); }
+
+        .btn-secondary { background-color: var(--brand-slate); border-color: var(--brand-slate); }
+        .btn-secondary:hover { background-color: var(--brand-slate-dark); border-color: var(--brand-slate-dark); }
+        .btn-outline-secondary { color: var(--brand-slate-dark); border-color: var(--brand-slate); }
+        .btn-outline-secondary:hover { background-color: var(--brand-slate); border-color: var(--brand-slate); }
+
+        /* Cards */
+        .card { border: none; box-shadow: 0 2px 12px rgba(100, 60, 200, .08); transition: transform .15s ease, box-shadow .15s ease; }
+        .card:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(100, 60, 200, .15); }
+        .card-header { font-weight: 600; border-bottom: none; }
+        .card-header.theme-vbf { background: linear-gradient(135deg, #EDE4FE 0%, #F5EEFF 100%); color: var(--brand-violet-dark); }
+        .card-header.theme-vbc { background: linear-gradient(135deg, #DCFAF5 0%, #EAFBF8 100%); color: var(--brand-teal-dark); }
+
+        /* Table */
+        .table thead {
+            background: linear-gradient(135deg, var(--brand-violet) 0%, var(--brand-teal) 100%);
+            color: #fff;
+        }
+        .table thead th { border-bottom: none; font-weight: 600; vertical-align: middle; }
+        .table-striped > tbody > tr:nth-of-type(odd) > * { background-color: #F5F1FD; }
+        .table-hover > tbody > tr:hover > * { background-color: #EDE4FE; }
+
+        /* Alerts */
+        .alert-success {
+            background: linear-gradient(135deg, #DCFAF5 0%, #F5EEFF 100%);
+            color: var(--brand-teal-dark);
+            border: 1px solid #B8F0E6;
+        }
+
+        h1 { color: #3B0764; font-weight: 700; }
+    </style>
+</head>
+<body>
+    <nav class="navbar brand-navbar navbar-expand-lg navbar-dark mb-4">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center gap-2" href="{% url 'empleados:home' %}">
+                <i class="bi bi-people-fill fs-4"></i> EmpleadosApp
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="nav">
+                <ul class="navbar-nav me-auto align-items-lg-center">
+                    <li class="nav-item"><span class="nav-link disabled"><i class="bi bi-code-slash me-1"></i>VBF:</span></li>
+                    <li class="nav-item"><a class="nav-link" href="{% url 'fbv:cargo_list' %}"><i class="bi bi-briefcase-fill me-1"></i>Cargos</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{% url 'fbv:empleado_list' %}"><i class="bi bi-person-badge-fill me-1"></i>Empleados</a></li>
+                    <li class="nav-item"><span class="nav-link disabled ms-lg-3"><i class="bi bi-diagram-3-fill me-1"></i>VBC:</span></li>
+                    <li class="nav-item"><a class="nav-link" href="{% url 'cbv:cargo_list' %}"><i class="bi bi-briefcase-fill me-1"></i>Cargos</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{% url 'cbv:empleado_list' %}"><i class="bi bi-person-badge-fill me-1"></i>Empleados</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+    <div class="container">
+        {% if messages %}
+            {% for message in messages %}
+                <div class="alert alert-success alert-dismissible fade show" role="alert">
+                    <i class="bi bi-check-circle-fill me-2"></i>{{ message }}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+            {% endfor %}
+        {% endif %}
+        {% block content %}{% endblock %}
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

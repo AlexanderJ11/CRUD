@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% block title %}Eliminar empleado (VBC){% endblock %}
+{% block content %}
+<h1 class="mb-4"><i class="bi bi-exclamation-triangle-fill text-danger me-2"></i>Eliminar empleado <small class="text-muted">(VBC)</small></h1>
+<p>¿Está seguro de que desea eliminar a <strong>{{ empleado.nombres }} {{ empleado.apellidos }}</strong>?</p>
+<form method="post">
+    {% csrf_token %}
+    <button type="submit" class="btn btn-danger"><i class="bi bi-trash3 me-1"></i>Eliminar</button>
+    <a href="{% url 'cbv:empleado_list' %}" class="btn btn-secondary"><i class="bi bi-x-circle me-1"></i>Cancelar</a>
+</form>
+{% endblock %}
